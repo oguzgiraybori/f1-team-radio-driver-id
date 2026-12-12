@@ -1,0 +1,42 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{balance}
+\usepackage[hidelinks]{hyperref}
+\input{numbers}
+\makeatletter
+\newcommand{\inputrows}[1]{\@@input #1 }  % primitive input: safe inside tabular
+\makeatother
+
+\begin{document}
+
+\title{Who Is on the Radio? Identifying Formula~1 Drivers from Team-Radio Clips with Classical Features and Frozen Self-Supervised Speech Representations}
+
+\author{\IEEEauthorblockN{O\u{g}uz Giray Bori (231101076)}
+\IEEEauthorblockA{Department of Computer Engineering\\
+TOBB University of Economics and Technology\\
+Ankara, T\"urkiye}}
+
+\maketitle
+
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+
+\begin{IEEEkeywords}
+Clustering, data leakage, MFCC, self-supervised speech representations, speaker identification, team radio, WavLM
+\end{IEEEkeywords}
+
+\input{body_front}
+\input{body_results}
+\input{body_back}
+\input{body_end}
+
+\balance
+\input{refs}
+
+\end{document}

@@ -1,0 +1,76 @@
+{
+ "top_words_raw": {
+  "Sainz": [
+   "carlos",
+   "switch",
+   "baby",
+   "charles",
+   "cannot"
+  ],
+  "Leclerc": [
+   "sebastian",
+   "and",
+   "red",
+   "what",
+   "mean"
+  ],
+  "Ricciardo": [
+   "daniel",
+   "raikkonen",
+   "okay",
+   "zero",
+   "understood"
+  ],
+  "Russell": [
+   "george",
+   "ve",
+   "ah",
+   "ricardo",
+   "anti"
+  ],
+  "Norris": [
+   "lando",
+   "okay lando",
+   "minute",
+   "and lando",
+   "and know"
+  ],
+  "Hamilton": [
+   "lewis",
+   "okay copy",
+   "man",
+   "verstappen",
+   "so"
+  ],
+  "Verstappen": [
+   "max",
+   "understood",
+   "mate",
+   "hamilton",
+   "again"
+  ],
+  "Gasly": [
+   "pierre",
+   "okay pierre",
+   "soon",
+   "yes yes",
+   "maximum"
+  ],
+  "Perez": [
+   "checo",
+   "help",
+   "checker",
+   "check out",
+   "oh"
+  ],
+  "Bottas": [
+   "so",
+   "valtry",
+   "attack",
+   "p14",
+   "you have"
+  ]
+ },
+ "own_name_top1": 8,
+ "_seconds": 0.8
+}

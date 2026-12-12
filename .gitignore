@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+smoke/
+bil470cache/
+*.log
+report/*.aux
+report/*.log
+report/*.out
+report/build*.txt

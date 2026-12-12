@@ -1,0 +1,89 @@
+\section{Results}
+\begin{table*}[t]
+\centering
+\caption{All audio methods on the same race-grouped split. Hyperparameters were chosen by validation macro-F1 (the 128--64 MLP and the CNN use fixed settings), and the training length of the MLPs and the CNN by early stopping on the validation loss; test numbers come from one evaluation of each selected model after refitting on train+validation. Brackets: 95\% race-level bootstrap interval. AUC: macro one-vs-rest on class probabilities (Platt scaling for the RBF SVM; decision scores for the linear SVM). The last two rows are late fusions of WavLM + LR with an MFCC model ($w$ = weight of the MFCC model, chosen on validation: \wFusD{} for the MLP, \wFusC{} for the SVM); the SVM fusion has the higher validation score and is the final system. A majority-class predictor (always \majDrv{}) reaches \testMaj{} test macro-F1 (accuracy \accMaj{}).}
+\label{tab:main}
+\begin{tabular}{llcccc}
+\toprule
+Method & Input & Val macro-F1 & Test macro-F1 [95\% CI] & Test accuracy & Test AUC \\
+\midrule
+\inputrows{tables/main.tex}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Audio Methods}
+Table~\ref{tab:main} compares all audio methods. Among the classical learners on the MFCC statistics, the RBF SVM is the best on validation (\valSvm{}) and on test (\testSvm{}), gradient boosting is second on test (\testGb{}), and a single decision tree is clearly the weakest (\testTree{}). The macro-F1 and accuracy values of these seven rows are identical to our interim report; only the RBF SVM's AUC differs, because it is now computed from Platt-scaled probabilities instead of decision scores (0.933 in the interim report). The tuned MLP (256--128) matches the SVM on validation (\valMlp{}) and is slightly better on test (\testMlp{}), but with a single training seed, the one with which it was selected, so we do not rank the two. The CNN trained from scratch on log-mel spectrograms reaches only \valCnn{} on validation and falls to \testCnn{} after the train+validation refit; Section~\ref{sec:errors} traces this drop to unstable training.
+
+The frozen WavLM layer-4 representation with LR is the best single model on validation (\valWav{}) and on test (\testWav{}, AUC \aucWav{}). Its test macro-F1 is higher than that of the RBF SVM by \diffSvm{} (paired race bootstrap, 95\% interval [\diffSvmLo{}, \diffSvmHi{}]) and higher than that of the MLP by \diffMlp{} ([\diffMlpLo{}, \diffMlpHi{}]); differences are computed before rounding. Fusing WavLM with an MFCC model helps further. The fusion with the RBF SVM has the best validation score of all candidates (\valFin{}, against \valFusD{} with the MLP) and is therefore the final system. On test it reaches \testFin{} (accuracy \accFin{}), \diffFinWav{} above WavLM alone ([\diffFinWavLo{}, \diffFinWavHi{}]) and \diffFinSvm{} above the SVM ([\diffFinSvmLo{}, \diffFinSvmHi{}]). The fusion with the MLP, which was not selected, scores higher on test (\testFusD{}); the two validation scores are almost tied, so validation could not separate them, and we report the validation-selected system as the protocol requires. The two inputs are complementary, plausibly because the MFCC statistics summarize the spectral envelope of the whole clip, including the radio channel (Section~\ref{sec:cluster}), whereas the WavLM layer encodes contextual speech.
+
+\emph{Which WavLM representation?} Fig.~\ref{fig:layers} shows the validation macro-F1 of an LR on each representation. It rises from \layerZero{} at the Transformer input (state~0) to \layerFour{} at layer~4, stays at or above \layerTwo{} for layers 2--5, and falls to \layerTwelve{} at the last layer, in line with the layer-weight analysis of WavLM, in which the bottom layers of the Base models contribute most to speaker-related tasks~\cite{chen2022wavlm}. The x-vector, although produced by a head trained for speaker verification, reaches only \xvecVal{}, below the two best MFCC models, possibly because the head was trained on single-speaker VoxCeleb utterances, not on compressed two-speaker radio clips. An RBF SVM on layer~4 did not improve on the linear model (best validation macro-F1 \svmLayerF{} at $C=\svmLayerC{}$, against \layerFour{}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/layers.pdf}
+\caption{Validation macro-F1 of an LR on each frozen WavLM representation (time-averaged hidden states and the x-vector; for each, the best of $C\in\{0.01, 0.1, 1\}$), with the two best MFCC models as reference lines.}
+\label{fig:layers}
+\end{figure}
+
+\subsection{Transcripts and Late Fusion}
+\label{sec:text}
+The driver's own name, or a recognition error of it, occurs in \ownName\% of the transcripts, and a name of one of the ten drivers in \anyName\%. TF-IDF with LR on the raw transcripts reaches \valRaw{} on validation and \testRaw{} on test (Table~\ref{tab:text}), and for \ownTopRaw{} of the ten drivers its largest coefficient is the driver's own name. Masking the correctly spelled names lowers validation macro-F1 to \valNarrow{}, and also masking their recognition errors lowers it to \valMasked{}; on test, the two masks score about the same (\testNarrow{} and \testMasked{}). The mask hides which name is spoken, but not whether one is: the placeholder itself is the largest coefficient for Norris, since how often one of the ten names is spoken differs between drivers. Beyond that, what remains is mostly team context, such as teammates outside the ten drivers (\emph{Sebastian} for Leclerc, \emph{Oscar} for Norris), and phrasing (\emph{copy}, \emph{mate}, \emph{understood}). Sentence embeddings (\valMini{}) and fine-tuned DistilBERT (\valBert{}) are weaker still: the transcripts are short (median \medWords{} words) and topically homogeneous (tires, gaps, pit stops), and the few identifying cues are lexical. Adding masked text to audio helps only a little (SVM: \testSvm{} to \testFusA{} on test; WavLM: \testWav{} to \testFusB{}), much less than fusing the two audio representations.
+
+\begin{table}[t]
+\centering
+\caption{Transcript models (raw: no masking; narrow mask: correctly spelled names masked; masked: names and their recognition errors masked) and late fusion of masked text with audio ($w$ = text weight, chosen on validation; the text probabilities are close to uniform, so even these $w$ change few audio decisions).}
+\label{tab:text}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcc}
+\toprule
+Model & Val macro-F1 & Test macro-F1 \\
+\midrule
+\inputrows{tables/text_fusion.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Clustering of the \nVal{} validation clips (standardized, PCA to 50 dimensions). $k^*$: number of clusters with the highest silhouette; ARI and NMI against the drivers; Ward@10: ARI of Ward clustering with $k=10$.}
+\label{tab:cluster}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lcccccc}
+\toprule
+Representation & $k^*$ & Silh. & ARI@$k^*$ & ARI@10 & NMI@10 & Ward@10 \\
+\midrule
+\inputrows{tables/clustering.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Clustering}
+\label{sec:cluster}
+Clusters do not follow the drivers (Table~\ref{tab:cluster}). The silhouette selects $k^*=\kCluMfcc{}$ on MFCC and $k^*=\kCluWav{}$ on WavLM, and even at $k=10$ the ARI with the drivers is only \ariTenCluMfcc{} for MFCC and \ariTenCluWav{} for WavLM; Ward linkage is no better. The MFCC clusters follow the season instead (ARI \yearCluMfcc{} with the year; one cluster contains mostly 2023 clips), consistent with changes in the broadcast radio chain over time. The two WavLM clusters follow clip length: the larger one contains \cluLongBig{} of the \cluNLong{} validation clips of 16~s or more and has a median length of \cluMedBig{}~s against \cluMedSmall{}~s, while the smaller one (\cluSizeSmall{} clips) holds \cluShortSmall{} of the \cluNShort{} clips shorter than 4~s. The ARI with four length bins (\durCluWav{}) understates this, because ARI measures agreement between partitions rather than association. The representation that classifies drivers best thus does not cluster by driver: identity lies along directions that a linear classifier finds but that are not the directions of largest variance.
+
+\section{Error Analysis}
+\label{sec:errors}
+\emph{Per driver.} Fig.~\ref{fig:confusion} shows the test confusion matrix of the final system and Fig.~\ref{fig:perdriver} the per-driver F1. WavLM improves on the MFCC SVM for every driver except Russell, most for Perez and Gasly, and the fusion is the best of the three for eight of the ten drivers; Ricciardo and Russell remain the hardest. Ricciardo's errors are concentrated in one team period. Of his \ricVer{} clips predicted as Verstappen (the largest off-diagonal cell in Fig.~\ref{fig:confusion}), \ricVerOld{} come from the two 2018 test races, when both drove for Red Bull Racing, and the final system identifies only \ricOldOk{} of his \ricOldN{} clips from 2018 against \ricNewOk{} of \ricNewN{} from later seasons. None of his training clips is from 2018, his only Red Bull Racing season in the data, so that team's 2018 radio appears in training only in Verstappen's \verOldTrain{} clips.
+
+\emph{Teammates.} As in our interim report, we checked whether errors go to the driver's teammate in the same race, using the team of each of the ten drivers in each test race. For the RBF SVM, \mateNSvm{} of \errSvm{} errors (\mateSvm\%) go to the teammate. The final system makes fewer errors (\errFin{}), but the teammate share stays at \mateFin\% (\mateNFin{} errors, \ricVerOld{} of them the 2018 Ricciardo clips above), so better features remove teammate and other errors in about the same proportion. A random wrong label would hit the teammate in only \chanceFin\% of the cases, and shuffling the wrong predictions among the errors of each race, so that every error stays an error, gives \permMeanFin\% on average (\permPFin{}, \nPerm{} permutations; \permPSvm{} for the SVM and \permPWav{} for WavLM). Since each car has its own race engineer, these confusions point to a cue shared by the two cars of a team, such as the team's radio chain, rather than to the engineer's voice. The cue is not dominant, however: of the \nMateClips{} test clips whose driver has a teammate among the ten, the final system identifies \mateOkFin{} correctly.
+
+\emph{Clip length.} For the final system, macro-F1 is \durShortFin{} on clips shorter than 4~s (\durNShort{} test clips), \durMidFin{} for 4--8~s, \durLongFin{} for 8--16~s and \durVlongFin{} beyond 16~s. WavLM's advantage over the SVM grows with clip length (8--16~s: \durLongSvm{} for the SVM vs.\ \durLongWav{}; beyond 16~s: \durVlongSvm{} vs.\ \durVlongWav{}), but on clips shorter than 4~s WavLM is worse than the SVM (\durShortWav{} vs.\ \durShortSvm{}). This bin contains all \nSilentTest{} silent test clips; without them, the SVM, WavLM and the fusion reach \durShortNoSilSvm{}, \durShortNoSilWav{} and \durShortNoSilFin{} on \durNShortNoSil{} clips, so the SVM keeps its advantage on short clips, although this rests on few clips. The fusion recovers most of the SVM's short-clip performance.
+
+\emph{The CNN drop.} The train-only CNN checkpoint selected by early stopping scores \testCnnCkpt{} on test, close to its validation score; only the refit for a fixed \cnnEpoch{} epochs drops to \testCnn{}. The CNN's validation loss had already fluctuated strongly from epoch to epoch in the original experiment, so the epoch count chosen on validation does not transfer to a refit on more data. For such unstable training, keeping the early-stopped checkpoint is the safer protocol.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/confusion.pdf}
+\caption{Test confusion matrix of the final system (fusion of WavLM + LR and the RBF SVM); rows normalized, numbers are clip counts.}
+\label{fig:confusion}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/per_driver.pdf}
+\caption{Per-driver test F1 of the RBF SVM on MFCC statistics, WavLM + LR and the final fusion.}
+\label{fig:perdriver}
+\end{figure}

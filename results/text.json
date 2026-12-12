@@ -1,0 +1,154 @@
+{
+ "own_name_share": 0.23435034192530246,
+ "any_name_share": 0.3534981588637559,
+ "median_words": 16.0,
+ "TF-IDF + LR (raw)": {
+  "setting": "C = 100, class_weight balanced",
+  "val": {
+   "macro_f1": 0.3581549869682628,
+   "accuracy": 0.41640866873065013,
+   "macro_auc": 0.780246684753638,
+   "fit_seconds": 0.79
+  },
+  "test": {
+   "macro_f1": 0.3929816053909005,
+   "accuracy": 0.44746600741656367,
+   "macro_auc": 0.8103666879045678,
+   "fit_seconds": 1.17
+  }
+ },
+ "TF-IDF + LR (narrow mask)": {
+  "setting": "C = 1, class_weight balanced",
+  "val": {
+   "macro_f1": 0.2718493533990484,
+   "accuracy": 0.29411764705882354,
+   "macro_auc": 0.7335266221322541,
+   "fit_seconds": 0.29
+  },
+  "test": {
+   "macro_f1": 0.32310730966086254,
+   "accuracy": 0.37082818294190356,
+   "macro_auc": 0.7613410653247511,
+   "fit_seconds": 0.39
+  }
+ },
+ "TF-IDF + LR (masked)": {
+  "setting": "C = 1, class_weight balanced",
+  "val": {
+   "macro_f1": 0.2576846548698478,
+   "accuracy": 0.2786377708978328,
+   "macro_auc": 0.7260479173120202,
+   "fit_seconds": 0.25
+  },
+  "test": {
+   "macro_f1": 0.3247693743112994,
+   "accuracy": 0.3695920889987639,
+   "macro_auc": 0.753233132969065,
+   "fit_seconds": 0.35
+  }
+ },
+ "top_words_masked": {
+  "Sainz": [
+   "scenario",
+   "name",
+   "pace",
+   "guys",
+   "no"
+  ],
+  "Leclerc": [
+   "and",
+   "sebastian",
+   "what",
+   "we are",
+   "we need"
+  ],
+  "Ricciardo": [
+   "okay",
+   "understood",
+   "okay understood",
+   "lap",
+   "yep"
+  ],
+  "Russell": [
+   "ve",
+   "ve got",
+   "got",
+   "very",
+   "massive"
+  ],
+  "Norris": [
+   "name",
+   "and name",
+   "he",
+   "him",
+   "oscar"
+  ],
+  "Hamilton": [
+   "man",
+   "okay copy",
+   "so",
+   "copy",
+   "these"
+  ],
+  "Verstappen": [
+   "understood",
+   "name",
+   "mate",
+   "boost",
+   "really"
+  ],
+  "Gasly": [
+   "no tire",
+   "see",
+   "okay name",
+   "turn",
+   "to see"
+  ],
+  "Perez": [
+   "help",
+   "mode six",
+   "move",
+   "yeah we",
+   "handbrake"
+  ],
+  "Bottas": [
+   "so",
+   "box box",
+   "so you",
+   "you re",
+   "re"
+  ]
+ },
+ "MiniLM + LR (masked)": {
+  "setting": "C = 100, class_weight none",
+  "embedding_seconds": 25.6,
+  "val": {
+   "macro_f1": 0.20679960324690785,
+   "accuracy": 0.23993808049535603,
+   "macro_auc": 0.6410193729996144,
+   "fit_seconds": 0.52
+  },
+  "test": {
+   "macro_f1": 0.23780313364754618,
+   "accuracy": 0.29171817058096416,
+   "macro_auc": 0.6752537800764633,
+   "fit_seconds": 0.75
+  }
+ },
+ "DistilBERT fine-tuned (masked)": {
+  "setting": "distilbert-base-uncased, 4 epochs, lr 5e-5, max_len 64, batch 16",
+  "val": {
+   "macro_f1": 0.2511744453578387,
+   "accuracy": 0.30030959752321984,
+   "macro_auc": 0.71002987187731,
+   "fit_seconds": 709.3
+  },
+  "test": {
+   "macro_f1": 0.294259191356901,
+   "accuracy": 0.3300370828182942,
+   "macro_auc": 0.7342308070756423,
+   "fit_seconds": 900.3
+  }
+ },
+ "_seconds": 1687.0
+}

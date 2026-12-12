@@ -1,0 +1,115 @@
+{
+ "kNN": {
+  "setting": "U2: k = 5, distance weights, standardized",
+  "features": "MFCC (80)",
+  "val": {
+   "macro_f1": 0.6547424843148445,
+   "accuracy": 0.6934984520123839,
+   "macro_auc": 0.8904245443808027,
+   "fit_seconds": 0.0
+  },
+  "test": {
+   "macro_f1": 0.6340871296408623,
+   "accuracy": 0.6971569839307787,
+   "macro_auc": 0.8784141250545037,
+   "fit_seconds": 0.0
+  }
+ },
+ "Logistic regression": {
+  "setting": "U3: L2, lambda = 0.001 (C = 0.426), balanced",
+  "features": "MFCC (80)",
+  "val": {
+   "macro_f1": 0.6662001497288605,
+   "accuracy": 0.7120743034055728,
+   "macro_auc": 0.9413309138038205,
+   "fit_seconds": 0.07
+  },
+  "test": {
+   "macro_f1": 0.6750388263403323,
+   "accuracy": 0.7206427688504327,
+   "macro_auc": 0.9394757566980404,
+   "fit_seconds": 0.12
+  }
+ },
+ "Decision tree": {
+  "setting": "U4: entropy, depth 9, balanced",
+  "features": "MFCC (80)",
+  "val": {
+   "macro_f1": 0.4454887834256713,
+   "accuracy": 0.47523219814241485,
+   "macro_auc": 0.7087462735023561,
+   "fit_seconds": 0.26
+  },
+  "test": {
+   "macro_f1": 0.40863871810201474,
+   "accuracy": 0.453646477132262,
+   "macro_auc": 0.7227694516876155,
+   "fit_seconds": 0.34
+  }
+ },
+ "Random forest": {
+  "setting": "U5: 200 trees, max_features 0.3",
+  "features": "MFCC (80)",
+  "val": {
+   "macro_f1": 0.6400624801217861,
+   "accuracy": 0.6996904024767802,
+   "macro_auc": 0.9324319827989778,
+   "fit_seconds": 0.63
+  },
+  "test": {
+   "macro_f1": 0.6275181423534903,
+   "accuracy": 0.6773794808405439,
+   "macro_auc": 0.9215533373443042,
+   "fit_seconds": 0.84
+  }
+ },
+ "Gradient boosting": {
+  "setting": "U5: histogram GB, lr 0.1, 320 iterations",
+  "features": "MFCC (80)",
+  "val": {
+   "macro_f1": 0.7151312753205001,
+   "accuracy": 0.7585139318885449,
+   "macro_auc": 0.9541151593301251,
+   "fit_seconds": 2.92
+  },
+  "test": {
+   "macro_f1": 0.7259473617267862,
+   "accuracy": 0.765142150803461,
+   "macro_auc": 0.9523176929631223,
+   "fit_seconds": 3.51
+  }
+ },
+ "Linear SVM": {
+  "setting": "U6: C = 0.03, balanced",
+  "features": "MFCC (80)",
+  "val": {
+   "macro_f1": 0.652521387736767,
+   "accuracy": 0.6996904024767802,
+   "macro_auc": 0.923912340750759,
+   "fit_seconds": 0.13
+  },
+  "test": {
+   "macro_f1": 0.6781164704600264,
+   "accuracy": 0.7317676143386898,
+   "macro_auc": 0.9232758364925235,
+   "fit_seconds": 0.15
+  }
+ },
+ "RBF SVM": {
+  "setting": "U6: C = 32, gamma = 0.01",
+  "features": "MFCC (80)",
+  "val": {
+   "macro_f1": 0.7929044525769802,
+   "accuracy": 0.8250773993808049,
+   "macro_auc": 0.9727902014411155,
+   "fit_seconds": 0.63
+  },
+  "test": {
+   "macro_f1": 0.7624726474067127,
+   "accuracy": 0.7935723114956736,
+   "macro_auc": 0.9598957787228158,
+   "fit_seconds": 0.91
+  }
+ },
+ "_seconds": 11.4
+}
